@@ -49,6 +49,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="home-section" id="projects">
+        <h2>Projects</h2>
+        <div className="text-list">
+          <a href="https://running.aaulakh.com">
+            Run Atlas: every run since 2024 on a 3D globe
+          </a>
+        </div>
+      </section>
+
     </>
   );
 }
