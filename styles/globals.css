@@ -197,6 +197,7 @@ ul {
 }
 
 .post-preview time,
+.post-preview .meta,
 .post-page time,
 .book span {
   color: var(--mist);
@@ -344,5 +345,68 @@ ul {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* External project links: a small arrow, muted, so they read as leaving the site. */
+.external {
+  color: var(--mist);
+  font-size: 0.85em;
+}
+
+/* Projects: text at rest; a still appears beside the entry on desktop hover/focus. */
+.project-item {
+  width: fit-content;
+}
+
+/* Only the name underlines on hover, not the description under it. */
+.project-item a.post-preview:hover,
+.project-item a.post-preview:focus-visible {
+  text-decoration: none;
+}
+.project-item a.post-preview:hover > span:first-child,
+.project-item a.post-preview:focus-visible > span:first-child {
+  text-decoration: underline;
+}
+
+.projects-section {
+  position: relative;
+}
+
+.project-preview {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1000px) {
+  .project-preview {
+    display: block;
+    position: absolute;
+    top: 48px; /* level with the "Projects" heading (the section's top padding) */
+    right: 0; /* right edge lines up with the text column */
+    width: 240px;
+    height: auto;
+    aspect-ratio: 2 / 1; /* wide, so it ends above the footer */
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px var(--hairline);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 120ms ease-out, transform 120ms ease-out; /* quick exit */
+    pointer-events: none;
+  }
+
+  .project-item a:hover + .project-preview,
+  .project-item a:focus-visible + .project-preview {
+    opacity: 1;
+    transform: none;
+    transition-duration: 220ms;
+    transition-delay: 60ms; /* hover intent: no flash when the cursor passes by */
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview {
+    transition: none;
+    transform: none;
   }
 }
