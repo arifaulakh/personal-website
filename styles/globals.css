@@ -377,19 +377,21 @@ ul {
   display: none;
 }
 
-@media (hover: hover) and (pointer: fine) and (min-width: 1000px) {
+/* The preview sits in the empty margin right of the text column, so it never covers text.
+   Needs room for it: column + 40px gap + 240px image on each side. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1200px) {
   .project-preview {
     display: block;
     position: absolute;
     top: 48px; /* level with the "Projects" heading (the section's top padding) */
-    right: 0; /* right edge lines up with the text column */
+    left: calc(100% + 40px); /* just outside the text column */
     width: 240px;
     height: auto;
     aspect-ratio: 2 / 1; /* wide, so it ends above the footer */
     border-radius: 4px;
     box-shadow: 0 0 0 1px var(--hairline);
     opacity: 0;
-    transform: translateX(-4px);
+    transform: translateX(-6px);
     transition: opacity 120ms ease-out, transform 120ms ease-out; /* quick exit */
     pointer-events: none;
   }
