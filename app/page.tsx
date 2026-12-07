@@ -57,7 +57,7 @@ export default function HomePage() {
               <span>
                 Running Wrapped <span className="external" aria-hidden="true">↗</span>
               </span>
-              <span className="meta">Every run I’ve done in Toronto, New York, and San Francisco</span>
+              <span className="meta">Every run I’ve done, mapped across Toronto, New York, and San Francisco</span>
             </a>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="project-preview" src="/projects/running-wrapped.webp" alt="" width={1264} height={632} loading="lazy" decoding="async" />
