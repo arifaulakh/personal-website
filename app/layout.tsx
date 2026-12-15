@@ -66,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="mailto:arifaulakh@gmail.com">Email</a>
               <a href="https://github.com/arifaulakh">GitHub</a>
               <a href="https://www.linkedin.com/in/arifaulakh">LinkedIn</a>
+              <a href="https://x.com/arifaulakh">X</a>
             </footer>
           </div>
         </ThemeProvider>
