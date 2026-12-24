@@ -415,312 +415,151 @@ ul {
   }
 }
 
-/* Where I've lived: a dot draws one line that sketches a landmark on its way to each stop.
-   The timing is in components/LivedPath.tsx. */
-.lived-path {
-  position: relative;
-  width: 336px; /* matches SIZE in components/LivedPath.tsx */
-}
-
-.lived-path svg {
-  display: block;
-}
-
-.lived-path ol {
+/* Where I've lived: one pavement line draws a home in each neighbourhood.
+   The drawings are 140px wide, so four of them and their gaps fill the column exactly. */
+.lived-street {
+  --leg: 800ms;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
   margin: 0;
   padding: 0;
+  overflow: clip;
   list-style: none;
 }
 
-.lived-path li {
-  position: absolute;
-  white-space: nowrap;
-  cursor: default;
+.lived-street svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  overflow: visible;
 }
 
-.lived-path li span {
+.lived-street path {
+  fill: none;
+  stroke: var(--slate);
+  stroke-linejoin: round;
+}
+
+.lived-street .home,
+.lived-street .filled {
+  fill: var(--paper);
+}
+
+.lived-street .earth {
+  fill: var(--paper);
+  stroke: none;
+}
+
+.lived-street .landmark {
+  stroke: var(--mist);
+  opacity: 0.6;
+}
+
+.lived-street .details {
+  stroke: var(--mist);
+}
+
+.lived-street .lights {
+  fill: var(--lamp);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.lived-street .is-dark .lights {
+  opacity: 1;
+}
+
+.lived-street .city,
+.lived-street .place {
   display: block;
   line-height: 20px;
+  white-space: nowrap;
 }
 
-.lived-path .city {
+.lived-street .city {
   color: var(--ink);
   font-size: 14px;
 }
 
-.lived-path .place {
+.lived-street .place {
+  display: grid;
   color: var(--mist);
   font-size: 13px;
 }
 
-.lived-path .time {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--mist);
-  font-size: 13px;
+.lived-street .place > span {
+  grid-area: 1 / 1;
+  transition: opacity 150ms ease;
+}
+
+.lived-street .time,
+.lived-street .is-active .place > span {
+  opacity: 0;
   font-variant-numeric: tabular-nums;
-  animation: lived-fade 300ms ease-out;
 }
 
-.lived-path li[style*="right"] .time {
-  justify-content: flex-end;
-}
-
-.lived-path svg path {
-  fill: none;
-  stroke: var(--mist);
-  stroke-linejoin: round;
-}
-
-.lived-path .line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.lived-path svg .landmark {
-  stroke: var(--ink);
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.lived-path svg .landmark.is-active {
+.lived-street .is-active .place > .time {
   opacity: 1;
 }
 
-/* A city's scene, awake only while the dot is there. */
-.lived-path .scene {
-  opacity: 0;
-  transition: opacity 300ms ease;
-}
-
-.lived-path .scene.is-active {
-  opacity: 1;
-}
-
-.lived-path .scene .lamps {
-  stroke: var(--lamp);
-  stroke-linecap: round;
-  stroke-width: 1.5;
+.lived-street.is-blank {
   opacity: 0;
 }
 
-.lived-path .scene.is-dark .lamps {
-  opacity: 1;
+/* The pavement crosses the scenes one after another, and each goes up as it passes. */
+.lived-street.is-drawing :is(.home, .landmark, .details, .street) {
+  /* Longer than any outline, with a gap that hides all of it. */
+  stroke-dasharray: 400 800;
+  animation: lived-draw 1000ms cubic-bezier(0.45, 0, 0.55, 1) calc(var(--scene) * var(--leg) + 50ms) backwards;
 }
 
-.lived-path .window,
-.lived-path .car {
-  fill: var(--mist);
+.lived-street.is-drawing :is(.details, .street) {
+  animation-delay: calc(var(--scene) * var(--leg) + 300ms);
 }
 
-.lived-path .beacon,
-.lived-path .is-dark :is(.window, .car) {
-  fill: var(--lamp);
+.lived-street.is-drawing .pavement {
+  stroke-dasharray: 1 2;
+  animation: lived-pave var(--leg) linear calc(var(--scene) * var(--leg)) backwards;
 }
 
-.lived-path .scene .fog {
-  stroke-linecap: round;
+.lived-street.is-drawing .lights {
+  animation: lived-appear 500ms ease-out calc(var(--scene) * var(--leg) + 1100ms) backwards;
 }
 
-.lived-path .is-active .beacon {
-  animation: lived-blink 2.4s ease-in-out infinite;
+.lived-street.is-drawing :is(.city, .place) {
+  animation: lived-appear 400ms ease-out calc(var(--scene) * var(--leg) + 100ms) backwards;
 }
 
-.lived-path .is-dark .window {
-  animation: lived-window 9s steps(1) infinite;
+@keyframes lived-draw {
+  from {
+    stroke-dashoffset: 401;
+  }
 }
 
-.lived-path .is-active .fog {
-  animation: lived-drift 7s ease-in-out infinite alternate;
+@keyframes lived-pave {
+  from {
+    stroke-dashoffset: 1.01;
+  }
 }
 
-.lived-path .is-active .fog:nth-of-type(odd) {
-  animation-duration: 9s;
-  animation-direction: alternate-reverse;
-}
-
-.lived-path .car {
-  opacity: 0;
-}
-
-.lived-path .is-active .car {
-  animation: lived-drive 5s linear infinite;
-}
-
-.lived-path .is-active .car:nth-of-type(2) {
-  animation-delay: 1.1s;
-}
-
-.lived-path .is-active .car.back {
-  animation-name: lived-drive-back;
-  animation-duration: 6.5s;
-  animation-delay: 0.4s;
-}
-
-@keyframes lived-fade {
+@keyframes lived-appear {
   from {
     opacity: 0;
   }
 }
 
-@keyframes lived-blink {
-  50% {
-    opacity: 0.15;
+/* Two streets of two homes on a phone. */
+@media (max-width: 519px) {
+  .lived-street {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@keyframes lived-window {
-  70% {
-    opacity: 0.2;
-  }
-}
-
-@keyframes lived-drift {
-  from {
-    transform: translateX(-10px);
-  }
-  to {
-    transform: translateX(14px);
-  }
-}
-
-/* Across the bridge, then a gap before the next one. */
-@keyframes lived-drive {
-  0% {
-    opacity: 0;
-    transform: none;
-  }
-  6%,
-  54% {
-    opacity: 1;
-  }
-  60%,
-  100% {
-    opacity: 0;
-    transform: translateX(75px);
-  }
-}
-
-@keyframes lived-drive-back {
-  0% {
-    opacity: 0;
-    transform: none;
-  }
-  6%,
-  54% {
-    opacity: 1;
-  }
-  60%,
-  100% {
-    opacity: 0;
-    transform: translateX(-75px);
-  }
-}
-
-.lived-path .ring {
-  fill: var(--paper);
-  stroke: var(--mist);
-}
-
-.lived-path .dot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ink);
-  offset-distance: 100%;
-  offset-rotate: 0deg;
-  pointer-events: none;
-}
-
-/* Hidden until the path comes into view. */
-.lived-path [data-stop],
-.lived-path .dot {
-  opacity: 0;
-}
-
-.lived-path.is-drawn .line {
-  stroke-dashoffset: 0;
-}
-
-.lived-path.is-drawn [data-stop],
-.lived-path.is-drawn .dot {
-  opacity: 1;
-}
-
-/* Small phones: keep the labels inside the page's side padding. */
-@media (max-width: 383px) {
-  .lived-path {
-    zoom: 0.9;
-  }
-}
-
-@media (max-width: 349px) {
-  .lived-path {
-    zoom: 0.8;
-  }
-}
-
-/* With room for it, the path sits in the empty margin beside the intro,
-   with Toronto level with the first paragraph, and the posts follow the intro as before. */
-@media (min-width: 1160px) {
-  main {
-    position: relative;
-  }
-
-  .home-section.lived {
-    position: absolute;
-    top: 97px;
-    left: calc(100% + 40px);
-    padding-top: 0;
-  }
-
-  .lived h2 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .lived + .home-section {
-    padding-top: 62px;
-  }
-}
-
-/* No drawing: the finished path fades in, the dot moves without running, and the scenes hold still. */
+/* No drawing: the finished street fades in and nothing drives. */
 @media (prefers-reduced-motion: reduce) {
-  .lived-path .scene *,
-  .lived-path .time {
-    animation: none !important;
-  }
-
-  .lived-path .car {
-    opacity: 1;
-    transform: translateX(28px);
-  }
-
-  .lived-path .car.back {
-    transform: translateX(-20px);
-  }
-
-  .lived-path .line {
-    stroke-dashoffset: 0;
-  }
-
-  .lived-path svg,
-  .lived-path ol {
-    opacity: 0;
-  }
-
-  .lived-path.is-drawn svg,
-  .lived-path.is-drawn ol {
-    opacity: 1;
+  .lived-street.is-drawn {
     transition: opacity 220ms ease-out;
   }
 }

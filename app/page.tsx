@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LivedPath from "../components/LivedPath";
+import LivedStreet from "../components/LivedStreet";
 
 export default function HomePage() {
   return (
@@ -34,9 +34,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-section lived" id="lived">
+      <section className="home-section" id="lived">
         <h2>Where I’ve lived</h2>
-        <LivedPath />
+        <LivedStreet />
       </section>
 
       <section className="home-section" id="writing">
