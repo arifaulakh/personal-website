@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LivedPath from "../components/LivedPath";
 
 export default function HomePage() {
   return (
@@ -31,6 +32,11 @@ export default function HomePage() {
             and <a href="https://www.acquired.fm/">Acquired</a>.
           </p>
         </div>
+      </section>
+
+      <section className="home-section lived" id="lived">
+        <h2>Where I’ve lived</h2>
+        <LivedPath />
       </section>
 
       <section className="home-section" id="writing">

@@ -412,3 +412,135 @@ ul {
     transform: none;
   }
 }
+
+/* Where I've lived: a line drawn once, from stop to stop. --step is the stop's place in the order. */
+.lived-path {
+  position: relative;
+  width: 336px; /* matches WIDTH in components/LivedPath.tsx */
+}
+
+.lived-path svg {
+  display: block;
+}
+
+.lived-path ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lived-path li {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.lived-path li span {
+  display: block;
+  line-height: 20px;
+}
+
+.lived-path .city {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.lived-path .place {
+  color: var(--mist);
+  font-size: 13px;
+}
+
+.lived-path .leg {
+  stroke: var(--mist);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.lived-path circle {
+  fill: var(--paper);
+  stroke: var(--mist);
+}
+
+.lived-path circle:last-of-type {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.lived-path .stop {
+  opacity: 0;
+}
+
+.lived-path.is-drawn .leg {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 600ms cubic-bezier(0.77, 0, 0.175, 1);
+  transition-delay: calc(100ms + var(--step) * 600ms);
+}
+
+/* Each stop appears just before the line settles on it. */
+.lived-path.is-drawn .stop {
+  opacity: 1;
+  transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: calc(var(--step) * 600ms);
+}
+
+/* Small phones: keep the labels inside the page's side padding. */
+@media (max-width: 383px) {
+  .lived-path {
+    zoom: 0.9;
+  }
+}
+
+@media (max-width: 349px) {
+  .lived-path {
+    zoom: 0.8;
+  }
+}
+
+/* With room for it, the path sits in the empty margin beside the intro,
+   level with the first paragraph, and the posts follow the intro as before. */
+@media (min-width: 1160px) {
+  main {
+    position: relative;
+  }
+
+  .home-section.lived {
+    position: absolute;
+    top: 157px;
+    left: calc(100% + 40px);
+    padding-top: 0;
+  }
+
+  .lived h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lived + .home-section {
+    padding-top: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lived-path .leg,
+  .lived-path.is-drawn .leg {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .lived-path svg {
+    opacity: 0;
+  }
+
+  .lived-path.is-drawn svg {
+    opacity: 1;
+    transition: opacity 220ms ease-out;
+  }
+
+  .lived-path.is-drawn .stop {
+    transition-delay: 0ms;
+  }
+}
