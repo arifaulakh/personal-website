@@ -416,12 +416,12 @@ ul {
 }
 
 /* Where I've lived: one pavement line draws a home in each neighbourhood.
-   The drawings are 140px wide, so four of them and their gaps fill the column exactly. */
+   The drawings are 92px wide, so six of them and their gaps fill the column exactly. */
 .lived-street {
-  --leg: 800ms;
+  --leg: 600ms;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px 16px;
   margin: 0;
   padding: 0;
   overflow: clip;
@@ -524,10 +524,10 @@ ul {
   }
 }
 
-/* Two streets of two homes on a phone. */
-@media (max-width: 559px) {
+/* Two streets of three homes on a phone. */
+@media (max-width: 619px) {
   .lived-street {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

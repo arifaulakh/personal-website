@@ -2,11 +2,11 @@
 
 import { ReactNode, useEffect, useRef, useState } from "react";
 
-// Every scene is drawn on a 140 by 114 grid, with the pavement at y 112.
+// Every scene is drawn on a 92 by 114 grid, with the pavement at y 112.
 // Whole numbers land on pixel centres because the viewBox starts at -0.5.
 const GROUND = 112;
 // The pavement runs on past the scene, under the gap and the start of the next one.
-const FLAT = `M0 ${GROUND}H175`;
+const FLAT = `M0 ${GROUND}H116`;
 
 type Point = [number, number];
 
@@ -19,24 +19,21 @@ const grid = (xs: number[], ys: number[], w: number, h: number) =>
     xs.map((x) => ys.map((y) => box(x, y, w, h)).join("")).join("");
 // A sash window: the opening and its meeting rail.
 const sash = (x: number, y: number, w: number, h: number) => box(x, y, w, h) + `M${x} ${y + h / 2}h${w}`;
+const sashes = (xs: number[], ys: number[], w: number, h: number) =>
+    xs.map((x) => ys.map((y) => sash(x, y, w, h)).join("")).join("");
 // A lit pane, inside the frame.
 const pane = (x: number, y: number, w: number, h: number) => box(x + 0.5, y + 0.5, w - 1, h - 1);
 
 // North Beach climbs a hill, then comes down as steps.
-const STEPS = "v4h3".repeat(11);
-const hill = (x: number) => GROUND - x / 2;
+const HILL = `M0 ${GROUND}L56 84H72${"v4h3".repeat(7)}`;
 // Points along the slope and straight out from it.
 const onSlope = (...points: Point[]) =>
     line(
         ...points.map(([along, out]): Point => [
-            Number((63 + along * 0.894 + out * 0.447).toFixed(1)),
-            Number((80.5 - along * 0.447 + out * 0.894).toFixed(1)),
+            Number((33 + along * 0.894 + out * 0.447).toFixed(1)),
+            Number((95.5 - along * 0.447 + out * 0.894).toFixed(1)),
         ])
     );
-const HOUSES: Point[] = [
-    [0, 52],
-    [26, 39],
-];
 
 type Scene = {
     city: string;
@@ -52,14 +49,97 @@ type Scene = {
     details: string;
     street?: string;
     lights: string;
-    // Nothing of the vehicle shows left of this.
-    vehicleFrom?: number;
     // Where the vehicle is out of sight, relative to where it stands.
     away: Point;
     back: Point;
 };
 
 const scenes: Scene[] = [
+    {
+        city: "Philadelphia",
+        latitude: 39.95,
+        longitude: -75.16,
+        pavement: FLAT,
+        // Independence Hall
+        landmark:
+            box(62, 66, 20, 46) +
+            box(64, 50, 16, 16) +
+            ring(72, 58, 4.5) +
+            "M66 50V36H78V50M69 50V43a3 3 0 0 1 6 0V50M67 36L69 28H75L77 36M69 28L72 14L75 28M72 14V6",
+        // Trolley
+        vehicle: (
+            <>
+                <path
+                    className="filled"
+                    d={
+                        "M60 109V95Q60 93 62 93H90Q92 93 92 95V109Z" +
+                        ring(67, 109, 2.5) +
+                        ring(85, 109, 2.5) +
+                        "M64 93L66 90H86L88 93M76 90L86 82M60 103H92" +
+                        grid([63, 70, 77, 84], [96], 5, 4)
+                    }
+                />
+                <path className="lights" d={grid([70.5, 77.5], [96.5], 4, 3)} />
+            </>
+        ),
+        // Two rowhouses
+        home: box(0, 34, 28, 78) + box(0, 30, 28, 4) + box(28, 44, 26, 68) + box(28, 40, 26, 4),
+        details:
+            sashes([4, 17], [40, 59], 7, 12) +
+            sash(4, 82, 7, 14) +
+            sashes([32, 43], [50, 67], 7, 11) +
+            sash(32, 86, 7, 12) +
+            "M0 77H28M28 82H54" +
+            // Doors and marble steps
+            "M16 106V82H25V106M16 87H25M14 106H27V112M14 106V112M14 109H27" +
+            "M43 106V86H51V106M43 90H51M41 106H53V112M41 106V112M41 109H53",
+        lights: pane(17, 40, 7, 12) + pane(43, 86, 8, 4),
+        away: [52, 0],
+        back: [-40, 0],
+    },
+    {
+        city: "London, ON",
+        latitude: 42.98,
+        longitude: -81.25,
+        pavement: FLAT,
+        // Middlesex County Courthouse, built like a castle
+        landmark:
+            "M60 112V50H62V53H65V50H67V53H70V50H71V112M79 112V50H80V53H83V50H85V53H88V50H90V112" +
+            "M71 62H72V65H74V62H76V65H78V62H79" +
+            "M64 72V63a1.5 1.5 0 0 1 3 0V72ZM83 72V63a1.5 1.5 0 0 1 3 0V72ZM73.5 84V74a1.5 1.5 0 0 1 3 0V84Z",
+        // School bus
+        vehicle: (
+            <>
+                <path
+                    className="filled"
+                    d={
+                        "M60 109V93Q60 91 62 91H83V98H90Q92 98 92 100V109Z" +
+                        ring(67, 109, 2.5) +
+                        ring(86, 109, 2.5) +
+                        "M60 102H83M60 105H92M83 98V109" +
+                        grid([62, 67, 72, 77], [94], 4, 4)
+                    }
+                />
+                <path className="lights" d={grid([67.5, 72.5], [94.5], 3, 3)} />
+            </>
+        ),
+        // An Ontario cottage: a low roof with one gable in the middle
+        home:
+            box(8, 42, 5, 14) +
+            box(43, 42, 5, 14) +
+            box(3, 72, 50, 40) +
+            "M0 72L9 52H47L56 72Z" +
+            line([16, 72], [28, 44], [40, 72]),
+        details:
+            line([19, 72], [28, 51], [37, 72]) +
+            "M25 70V63a3 3 0 0 1 6 0V70Z" +
+            sashes([8, 39], [80], 9, 17) +
+            // Front door and sidelights
+            "M21 108V80H35V108M24 108V84H32V108M21 84H35M30 96V97M18 108H38V112M18 108V112M3 104H18M38 104H53",
+        lights: pane(8, 80, 9, 17) + pane(24, 80, 8, 4),
+        away: [52, 0],
+        back: [-42, 0],
+    },
     {
         // Near U of T
         city: "Toronto",
@@ -68,14 +148,14 @@ const scenes: Scene[] = [
         pavement: FLAT,
         // CN Tower
         landmark:
-            "M121 112L123.5 45M128 112L125.5 45M120 39L122 45H127L129 39ZM120 39L121 36H128L129 39M123.5 36L124 22H125L125.5 36M124.5 22V4",
+            "M81 112L83.5 45M88 112L85.5 45M80 39L82 45H87L89 39ZM80 39L81 36H88L89 39M83.5 36L84 22H85L85.5 36M84.5 22V4",
         // Bicycle
         vehicle: (
             <path
                 d={
-                    ring(66, 106.5, 5.5) +
-                    ring(80, 106.5, 5.5) +
-                    "M66 106.5L70 98.5H77L73 106.5ZM73 106.5L69 96.5M67 96.5H71M80 106.5L76.5 96H79.5"
+                    ring(62, 106.5, 5.5) +
+                    ring(76, 106.5, 5.5) +
+                    "M62 106.5L66 98.5H73L69 106.5ZM69 106.5L65 96.5M63 96.5H67M76 106.5L72.5 96H75.5"
                 }
             />
         ),
@@ -86,20 +166,15 @@ const scenes: Scene[] = [
         details:
             line([3, 48], [15, 24], [27, 48]) +
             "M12 40V36a3 3 0 0 1 6 0V40Z" +
-            "M0 48H30M3 52V104M8 52V104M22 52V104M27 52V104M3 52H27M3 74H27M3 79H27M3 104H27" +
-            sash(10, 55, 10, 16) +
-            sash(10, 82, 10, 18) +
+            "M0 48H30M5 52V104M25 52V104M5 52H25M5 76H25M5 104H25M30 48V112" +
+            sash(10, 56, 10, 15) +
+            sash(10, 82, 10, 17) +
             sash(37, 54, 9, 14) +
-            "M30 80L33 75H54M30 80H54M32 80V106M51 80V106M30 106H54M30 109H54M41 15H47" +
-            "M37 106V85H45V106M37 90H45M43 98V99",
-        // Maple
-        street:
-            "M95 112C96 103 96 96 95 88M98 112C97.5 104 98 98 98.5 90M95 88C93 80 88 75 82 70M95 88C95 78 97 70 95 58" +
-            "M98.5 90C100 81 106 76 111 69M96 76C99 70 102 65 102 56M88 75C86 70 86 65 87 60M82 70C79 69 77 67 75 64" +
-            "M104 79C109 78 112 78 115 75M95.8 66C93 62 92 58 92 53M107 73C107 68 108 65 110 61",
-        lights: pane(10, 55, 10, 16) + pane(37, 85, 8, 5),
-        away: [122, 0],
-        back: [-34, 0],
+            "M30 80L33 75H54M30 80H54M33 80V108M51 80V108M30 108H54" +
+            "M37 108V85H46V108M37 90H46M43 98V99",
+        lights: pane(10, 56, 10, 15) + pane(37, 85, 9, 5),
+        away: [56, 0],
+        back: [-30, 0],
     },
     {
         // Kips Bay
@@ -109,48 +184,47 @@ const scenes: Scene[] = [
         pavement: FLAT,
         // Empire State Building
         landmark:
-            "M94 112V60H97V46H101V34H104V26H107L108 18L109 26H112V34H115V46H119V60H122V112M108 18V2M104 60V112M108 40V112M112 60V112",
+            "M62 112V60H65V46H69V34H72V26H75L76 18L77 26H80V34H83V46H87V60H90V112M76 18V2M72 60V112M76 40V112M80 60V112",
         // Taxi
         vehicle: (
             <>
                 <path
                     className="filled"
                     d={
-                        "M91 109V103L98 102L102 97H113L118 102L124 103V109Z" +
-                        ring(97, 109, 2.5) +
-                        ring(118, 109, 2.5) +
-                        box(105, 94, 5, 3) +
-                        "M98 102H118M108 97V109"
+                        "M59 109V103L66 102L70 97H81L86 102L92 103V109Z" +
+                        ring(65, 109, 2.5) +
+                        ring(86, 109, 2.5) +
+                        box(73, 94, 5, 3) +
+                        "M66 102H86M76 97V109"
                     }
                 />
-                <path className="lights" d={box(105.5, 94.5, 4, 2)} />
+                <path className="lights" d={box(73.5, 94.5, 4, 2)} />
             </>
         ),
-        // A walk-up with a fire escape, and its neighbour
-        home: box(58, 44, 26, 68) + box(2, 18, 56, 94) + box(0, 12, 60, 6),
+        // A walk-up with a fire escape
+        home: box(2, 18, 52, 94) + box(0, 12, 56, 6),
         details:
-            repeat(9, (i) => `M${6 + i * 6} 12V18`) +
-            [8, 23, 42].map((x) => [24, 44, 64].map((y) => sash(x, y, 9, 13)).join("")).join("") +
-            "M2 84H58M58 48H84" +
-            grid([63, 73], [54, 70, 86], 6, 10) +
-            "M8 104V88H17V104M8 92H17M15 97V98M5 104H20V112M5 104V112M5 108H20" +
-            "M26 112V88H54V112M26 94H54M40 94V112M26 88L24 94M54 88L56 94M24 94H56",
+            repeat(8, (i) => `M${7 + i * 6} 12V18`) +
+            sashes([7, 22, 39], [24, 44, 64], 9, 13) +
+            "M2 84H54" +
+            // Stoop, shop front and awning
+            "M8 106V88H17V106M8 92H17M5 106H20V112M5 106V112M5 109H20M25 112V94M50 112V94M38 94V112M25 88H50L52 94H23Z",
         street:
-            "M20 39H54M20 59H54M20 79H54M20 34H54M20 54H54M20 74H54M20 34V39M54 34V39M20 54V59M54 54V59M20 74V79M54 74V79" +
-            "M27 39L46 59M30 39L49 59M46 59L27 79M49 59L30 79M50 79V88",
-        lights: pane(42, 44, 9, 13) + pane(8, 88, 9, 4),
-        away: [86, 0],
-        back: [-44, 0],
+            "M19 39H51M19 59H51M19 79H51M19 34H51M19 54H51M19 74H51M19 34V39M51 34V39M19 54V59M51 54V59M19 74V79M51 74V79" +
+            "M27 39L44 59M44 59L27 79",
+        lights: pane(39, 44, 9, 13) + pane(8, 88, 9, 4),
+        away: [50, 0],
+        back: [-41, 0],
     },
     {
         // North Beach
         city: "San Francisco",
         latitude: 37.8,
         longitude: -122.41,
-        pavement: `M0 ${GROUND}L88 68H107${STEPS}H175`,
-        earth: `M0 ${GROUND}L88 68H107${STEPS}V${GROUND + 1}H0Z`,
+        pavement: `${HILL}H116`,
+        earth: `${HILL}V${GROUND + 1}H0Z`,
         // Coit Tower
-        landmark: "M93 68V25H103V68M92 25H104V21H92ZM94 21V17H102V21M96 68V28M98 68V28M100 68V28",
+        landmark: "M59 84V31H69V84M58 31H70V27H58ZM60 27V23H68V27M62 84V34M64 84V34M66 84V34",
         // Cable car
         vehicle: (
             <>
@@ -171,60 +245,53 @@ const scenes: Scene[] = [
                 />
             </>
         ),
-        // Two houses stepping up the hill
-        home: HOUSES.map(([x, y]) => line([x, y], [x + 26, y], [x + 26, hill(x + 26)], [x, hill(x)]) + "Z").join(""),
+        // A house on the hill
+        home: `M0 ${GROUND}V48H27V98.5Z`,
         details:
-            HOUSES.map(
-                ([x, y]) =>
-                    `M${x} ${y + 4}H${x + 26}` +
-                    repeat(6, (i) => `M${x + 3 + i * 4} ${y}v4`) +
-                    `M${x + 2} ${y + 8}H${x + 17}V${y + 38}H${x + 2}ZM${x + 5} ${y + 8}v30M${x + 14} ${y + 8}v30M${x + 2} ${y + 22}h15M${x + 2} ${y + 24}h15` +
-                    sash(x + 7, y + 10, 5, 10) +
-                    sash(x + 7, y + 26, 5, 10) +
-                    sash(x + 19, y + 10, 5, 10) +
-                    `M${x + 19} ${hill(x + 19)}V${y + 28}h5V${hill(x + 24)}M${x + 19} ${y + 32}h5`
-            ).join("") +
+            "M0 52H27" +
+            repeat(6, (i) => `M${3.5 + i * 4} 48v4`) +
+            // A bay with angled sides, and the door
+            "M2 57H17V95H2ZM5 57V95M14 57V95M2 74H17M2 78H17" +
+            sash(7, 60, 5, 11) +
+            sash(7, 81, 5, 11) +
+            sash(20, 60, 5, 11) +
+            "M20 102V80H25V99.5M20 84H25" +
             // Handrail beside the steps
-            "M107 68V60L137 100V108M116 80V72M128 96V88",
-        lights: pane(33, 49, 5, 10) + pane(7, 78, 5, 10),
-        // Down the hill, behind the houses, and up again.
-        away: [-37.5, 18.75],
-        back: [-37.5, 18.75],
+            "M72 84V76L92 104V112M78.5 93V85M85.5 103V95",
+        lights: pane(7, 60, 5, 11),
+        // Down the hill, behind the house, and up again.
+        away: [-28, 14],
+        back: [-28, 14],
     },
     {
         // Long Island City
         city: "New York",
         latitude: 40.74,
         longitude: -73.95,
-        pavement: `M0 ${GROUND}H139.5`,
+        pavement: `M0 ${GROUND}H91.5`,
         // Elevated train
         vehicle: (
             <>
                 <path
                     className="filled"
-                    d={
-                        "M70 75V63Q70 60 73 60H103V75ZM105 75V60H139V75ZM103 73H105M72 63H76V68H72" +
-                        [81, 96, 109, 128].map((x) => `M${x} 75V63h5V75`).join("")
-                    }
+                    d="M55 75V63Q55 60 58 60H91.5V75ZM57 63H61V68H57M65 75V63H70V75M81 75V63H86V75"
                 />
-                <path className="lights" d={box(89, 64, 4, 4) + grid([117, 122, 135.5], [64], 3, 4)} />
+                <path className="lights" d={box(73.5, 64, 5, 4)} />
             </>
         ),
         // A loft building
-        home: box(0, 44, 62, 68),
+        home: box(0, 44, 50, 68),
         details:
-            "M0 49H62" +
-            grid([5, 24, 43], [54, 73, 92], 14, 14) +
-            repeat(3, (i) => repeat(3, (j) => `M${5 + 19 * i} ${61 + 19 * j}h14M${12 + 19 * i} ${54 + 19 * j}v14`)),
+            "M0 49H50" +
+            grid([4, 19, 34], [54, 73, 92], 12, 14) +
+            repeat(3, (i) => repeat(3, (j) => `M${4 + 15 * i} ${61 + 19 * j}h12M${10 + 15 * i} ${54 + 19 * j}v14`)),
         // Water tower and the viaduct
         street:
-            "M16 44L18 30M38 44L36 30M27 44V30M17 37H37M17 37L36 30M37 37L18 30M15 30H39M17 30V12M37 30V12M15 12L27 3L39 12ZM17 18H37M17 24H37" +
-            "M62 78H139.5M62 82H139.5M80 82V112M84 82V112M118 82V112M122 82V112M80 88L74 82M84 88L90 82M118 88L112 82M122 88L128 82",
-        lights: pane(43, 54, 14, 14),
-        // The train is longer than the loft it comes out from behind.
-        vehicleFrom: 31,
-        away: [76, 0],
-        back: [-80, 0],
+            "M14 44L16 30M36 44L34 30M25 44V30M15 37H35M13 30H37M15 30V12M35 30V12M13 12L25 3L37 12ZM15 18H35M15 24H35" +
+            "M50 78H91.5M50 82H91.5M70 82V112M74 82V112M70 88L64 82M74 88L80 82",
+        lights: pane(34, 54, 12, 14),
+        away: [40, 0],
+        back: [-44, 0],
     },
 ];
 
@@ -242,7 +309,7 @@ const isDark = ({ latitude, longitude }: Scene, now: Date) => {
 };
 
 // Time for the pavement to cross one scene. Must match --leg in globals.css.
-const LEG = 800;
+const LEG = 600;
 const EASE_IN_OUT = "cubic-bezier(0.45, 0, 0.55, 1)";
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 // Between one vehicle setting off by itself and the next.
@@ -346,17 +413,10 @@ export default function LivedStreet() {
                     style={{ "--scene": i } as React.CSSProperties}
                     onPointerEnter={() => ride(i)}
                 >
-                    <svg aria-hidden="true" viewBox="-0.5 -0.5 140 114">
+                    <svg aria-hidden="true" viewBox="-0.5 -0.5 92 114">
                         {scene.landmark && <path className="landmark" d={scene.landmark} />}
                         {scene.earth && <path className="earth" d={scene.earth} />}
-                        {scene.vehicleFrom && (
-                            <clipPath id={`lived-street-${i}`}>
-                                <rect x={scene.vehicleFrom} width={200} height={114} />
-                            </clipPath>
-                        )}
-                        <g clipPath={scene.vehicleFrom ? `url(#lived-street-${i})` : undefined}>
-                            <g ref={(element) => void (vehicleRefs.current[i] = element)}>{scene.vehicle}</g>
-                        </g>
+                        <g ref={(element) => void (vehicleRefs.current[i] = element)}>{scene.vehicle}</g>
                         <path className="home" d={scene.home} />
                         <path className="lights" d={scene.lights} />
                         <path className="details" d={scene.details} />
