@@ -73,7 +73,7 @@ const EMPIRE_STATE_WINDOWS = [
 const scenes: ReactNode[] = [
     <>
         <circle className="beacon" cx={176} cy={2} r={2} />
-        <path className="lamps" d="M169.5 28H170.500M173.5 28H174.500M177.5 28H178.500M181.5 28H182.5" />
+        <path className="lamps" d="M169.5 28H170.5M173.5 28H174.5M177.5 28H178.5M181.5 28H182.5" />
     </>,
     <>
         {EMPIRE_STATE_WINDOWS.map(([x, y], i) => (
@@ -81,13 +81,13 @@ const scenes: ReactNode[] = [
         ))}
     </>,
     <>
-        <path className="lamps" d="M143.5 206H144.500M146.5 206H147.500M184 206V207M181 220H182M186 226H187M180 236H181M188 240H189" />
+        <path className="lamps" d="M143.5 206H144.5M146.5 206H147.5M184 206V207M181 220H182M186 226H187M180 236H181M188 240H189" />
         <path className="fog" d="M112 226q6 -4 12 0t12 0t12 0t12 0" />
         <path className="fog" d="M160 234q6 -4 12 0t12 0t12 0" />
         <path className="fog" d="M126 242q6 -4 12 0t12 0t12 0t12 0" />
     </>,
     <>
-        <path className="lamps" d="M145 292V293M185 292V293M151 315H152M158 320H159M164.5 321.500H165.500M171 320H172M178 315H179" />
+        <path className="lamps" d="M145 292V293M185 292V293M151 315H152M158 320H159M164.5 321.500H165.5M171 320H172M178 315H179" />
         <rect className="car" x={126} y={332.5} width={5} height={2.5} rx={1} />
         <rect className="car" x={126} y={332.5} width={5} height={2.5} rx={1} />
         <rect className="car back" x={201} y={337} width={5} height={2.5} rx={1} />
