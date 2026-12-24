@@ -40,7 +40,6 @@ const HOUSES: Point[] = [
 
 type Scene = {
     city: string;
-    place: string;
     latitude: number;
     longitude: number;
     pavement: string;
@@ -62,8 +61,8 @@ type Scene = {
 
 const scenes: Scene[] = [
     {
+        // Near U of T
         city: "Toronto",
-        place: "Near U of T",
         latitude: 43.66,
         longitude: -79.4,
         pavement: FLAT,
@@ -103,8 +102,8 @@ const scenes: Scene[] = [
         back: [-34, 0],
     },
     {
+        // Kips Bay
         city: "New York",
-        place: "Kips Bay",
         latitude: 40.74,
         longitude: -73.98,
         pavement: FLAT,
@@ -144,8 +143,8 @@ const scenes: Scene[] = [
         back: [-44, 0],
     },
     {
+        // North Beach
         city: "San Francisco",
-        place: "North Beach",
         latitude: 37.8,
         longitude: -122.41,
         pavement: `M0 ${GROUND}L88 68H107${STEPS}H175`,
@@ -193,8 +192,8 @@ const scenes: Scene[] = [
         back: [-37.5, 18.75],
     },
     {
+        // Long Island City
         city: "New York",
-        place: "Long Island City",
         latitude: 40.74,
         longitude: -73.95,
         pavement: `M0 ${GROUND}H139.5`,
@@ -262,8 +261,6 @@ export default function LivedStreet() {
     const vehicleRefs = useRef<(SVGGElement | null)[]>([]);
     const rides = useRef<(Animation | undefined)[]>([]);
     const [stage, setStage] = useState<"blank" | "drawing" | "drawn">(hasDrawn ? "drawn" : "blank");
-    // The scene under the pointer, which names its neighbourhood.
-    const [active, setActive] = useState<number | null>(null);
     // For the lights. Unknown until the page is in the browser, so that the server's markup matches.
     const [now, setNow] = useState<Date | null>(null);
 
@@ -344,15 +341,10 @@ export default function LivedStreet() {
         <ol ref={listRef} className={`lived-street is-${stage}`}>
             {scenes.map((scene, i) => (
                 <li
-                    key={scene.place}
-                    className={`${active === i ? "is-active" : ""} ${now && isDark(scene, now) ? "is-dark" : ""}`}
+                    key={i}
+                    className={now && isDark(scene, now) ? "is-dark" : undefined}
                     style={{ "--scene": i } as React.CSSProperties}
-                    onPointerEnter={() => {
-                        setActive(i);
-                        ride(i);
-                    }}
-                    // A tap keeps the neighbourhood on show until the next one.
-                    onPointerLeave={(event) => event.pointerType !== "touch" && setActive(null)}
+                    onPointerEnter={() => ride(i)}
                 >
                     <svg aria-hidden="true" viewBox="-0.5 -0.5 140 114">
                         {scene.landmark && <path className="landmark" d={scene.landmark} />}
@@ -371,10 +363,7 @@ export default function LivedStreet() {
                         {scene.street && <path className="street" d={scene.street} />}
                         <path className="pavement" d={scene.pavement} pathLength={1} />
                     </svg>
-                    <span className="caption">
-                        <span className="city">{scene.city}</span>
-                        <span className="place">{scene.place}</span>
-                    </span>
+                    <span className="caption">{scene.city}</span>
                 </li>
             ))}
             <noscript>

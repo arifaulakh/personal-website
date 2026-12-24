@@ -471,27 +471,11 @@ ul {
   opacity: 1;
 }
 
-/* The city, which gives way to its neighbourhood on hover or tap. */
 .lived-street .caption {
-  display: grid;
+  display: block;
   font-size: 14px;
   line-height: 20px;
   white-space: nowrap;
-}
-
-.lived-street .caption > span {
-  grid-area: 1 / 1;
-  transition: opacity 150ms ease;
-}
-
-.lived-street .place,
-.lived-street .is-active .city {
-  opacity: 0;
-}
-
-.lived-street .is-active .place {
-  color: var(--ink);
-  opacity: 1;
 }
 
 .lived-street.is-blank {
