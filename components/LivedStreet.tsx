@@ -41,7 +41,6 @@ const HOUSES: Point[] = [
 type Scene = {
     city: string;
     place: string;
-    timeZone: string;
     latitude: number;
     longitude: number;
     pavement: string;
@@ -65,7 +64,6 @@ const scenes: Scene[] = [
     {
         city: "Toronto",
         place: "Near U of T",
-        timeZone: "America/Toronto",
         latitude: 43.66,
         longitude: -79.4,
         pavement: FLAT,
@@ -107,7 +105,6 @@ const scenes: Scene[] = [
     {
         city: "New York",
         place: "Kips Bay",
-        timeZone: "America/New_York",
         latitude: 40.74,
         longitude: -73.98,
         pavement: FLAT,
@@ -149,7 +146,6 @@ const scenes: Scene[] = [
     {
         city: "San Francisco",
         place: "North Beach",
-        timeZone: "America/Los_Angeles",
         latitude: 37.8,
         longitude: -122.41,
         pavement: `M0 ${GROUND}L88 68H107${STEPS}H175`,
@@ -199,7 +195,6 @@ const scenes: Scene[] = [
     {
         city: "New York",
         place: "Long Island City",
-        timeZone: "America/New_York",
         latitude: 40.74,
         longitude: -73.95,
         pavement: `M0 ${GROUND}H139.5`,
@@ -267,9 +262,9 @@ export default function LivedStreet() {
     const vehicleRefs = useRef<(SVGGElement | null)[]>([]);
     const rides = useRef<(Animation | undefined)[]>([]);
     const [stage, setStage] = useState<"blank" | "drawing" | "drawn">(hasDrawn ? "drawn" : "blank");
-    // The scene under the pointer, which shows its local time.
+    // The scene under the pointer, which names its neighbourhood.
     const [active, setActive] = useState<number | null>(null);
-    // Unknown until the page is in the browser, so that the server's markup matches.
+    // For the lights. Unknown until the page is in the browser, so that the server's markup matches.
     const [now, setNow] = useState<Date | null>(null);
 
     const isRiding = (i: number) => {
@@ -296,7 +291,7 @@ export default function LivedStreet() {
 
     useEffect(() => {
         setNow(new Date());
-        const timer = window.setInterval(() => setNow(new Date()), 10000);
+        const timer = window.setInterval(() => setNow(new Date()), 60000);
         return () => window.clearInterval(timer);
     }, []);
 
@@ -353,11 +348,10 @@ export default function LivedStreet() {
                     className={`${active === i ? "is-active" : ""} ${now && isDark(scene, now) ? "is-dark" : ""}`}
                     style={{ "--scene": i } as React.CSSProperties}
                     onPointerEnter={() => {
-                        setNow(new Date());
                         setActive(i);
                         ride(i);
                     }}
-                    // A tap keeps its time on show until the next one.
+                    // A tap keeps the neighbourhood on show until the next one.
                     onPointerLeave={(event) => event.pointerType !== "touch" && setActive(null)}
                 >
                     <svg aria-hidden="true" viewBox="-0.5 -0.5 140 114">
@@ -377,16 +371,9 @@ export default function LivedStreet() {
                         {scene.street && <path className="street" d={scene.street} />}
                         <path className="pavement" d={scene.pavement} pathLength={1} />
                     </svg>
-                    <span className="city">{scene.city}</span>
-                    <span className="place">
-                        <span>{scene.place}</span>
-                        <span className="time" aria-hidden="true">
-                            {now?.toLocaleTimeString("en-US", {
-                                hour: "numeric",
-                                minute: "2-digit",
-                                timeZone: scene.timeZone,
-                            })}
-                        </span>
+                    <span className="caption">
+                        <span className="city">{scene.city}</span>
+                        <span className="place">{scene.place}</span>
                     </span>
                 </li>
             ))}

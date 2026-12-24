@@ -471,36 +471,26 @@ ul {
   opacity: 1;
 }
 
-.lived-street .city,
-.lived-street .place {
-  display: block;
+/* The city, which gives way to its neighbourhood on hover or tap. */
+.lived-street .caption {
+  display: grid;
+  font-size: 14px;
   line-height: 20px;
   white-space: nowrap;
 }
 
-.lived-street .city {
-  color: var(--ink);
-  font-size: 14px;
-}
-
-.lived-street .place {
-  display: grid;
-  color: var(--mist);
-  font-size: 13px;
-}
-
-.lived-street .place > span {
+.lived-street .caption > span {
   grid-area: 1 / 1;
   transition: opacity 150ms ease;
 }
 
-.lived-street .time,
-.lived-street .is-active .place > span {
+.lived-street .place,
+.lived-street .is-active .city {
   opacity: 0;
-  font-variant-numeric: tabular-nums;
 }
 
-.lived-street .is-active .place > .time {
+.lived-street .is-active .place {
+  color: var(--ink);
   opacity: 1;
 }
 
@@ -528,7 +518,7 @@ ul {
   animation: lived-appear 500ms ease-out calc(var(--scene) * var(--leg) + 1100ms) backwards;
 }
 
-.lived-street.is-drawing :is(.city, .place) {
+.lived-street.is-drawing .caption {
   animation: lived-appear 400ms ease-out calc(var(--scene) * var(--leg) + 100ms) backwards;
 }
 
@@ -551,7 +541,7 @@ ul {
 }
 
 /* Two streets of two homes on a phone. */
-@media (max-width: 519px) {
+@media (max-width: 559px) {
   .lived-street {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
