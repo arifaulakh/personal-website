@@ -3,7 +3,7 @@ import Markdown from "markdown-to-jsx";
 import matter from "gray-matter";
 import getPostMetadata from "../../../components/getPostMetadata";
 import Link from "next/link";
-import { Metadata } from "next";
+import { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 
 const getPostContent = (slug: string) => {
@@ -14,10 +14,12 @@ const getPostContent = (slug: string) => {
     return matterResult;
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
     const { slug } = await params;
     const post = getPostContent(slug);
     const socialImage = post.data.ogImage || post.data.image;
+    // Setting openGraph here drops the site's own preview image, so posts without one pass it on.
+    const siteImages = (await parent).openGraph?.images;
 
     return {
       title: post.data.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             height: 630,
             alt: post.data.title,
           },
-        ] } : {}),
+        ] } : { images: siteImages }),
       },
       twitter: {
         card: 'summary_large_image',
