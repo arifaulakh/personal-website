@@ -9,11 +9,10 @@ export default function HomePage() {
         <div className="intro-copy">
           <p>
             I’m a software engineer at <a href="https://clasp.ai">Clasp</a>,
-            based in New York. I was born in Philadelphia and grew up in London,
-            Ontario and Toronto.
+            based in New York and originally from Toronto.
           </p>
           <p>
-            Before Clasp, I worked at{" "}
+            Before that, I worked at{" "}
             <a href="https://eng.comulate.com/">Comulate</a>,{" "}
             <a href="https://checkhq.com">Check</a>, OpenStore, and Microsoft,
             across insurance and payroll infrastructure, LLM applications for
