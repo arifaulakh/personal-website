@@ -416,21 +416,27 @@ ul {
 }
 
 /* Where I've lived: one pavement line draws a home in each neighbourhood.
-   The drawings are 92px wide, so six of them and their gaps fill the column exactly. */
+   Seven scenes fill the column exactly. Each is as wide as its drawing needs. */
 .lived-street {
   --leg: 600ms;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 24px 16px;
+  --row: 632;
+  display: flex;
   margin: 0;
   padding: 0;
   overflow: clip;
   list-style: none;
 }
 
+.lived-street li {
+  --scene-width: var(--wide);
+  flex: none;
+  width: calc(var(--scene-width) / var(--row) * 100%);
+}
+
+/* Every drawing has the same 92-wide viewBox, so they all share one scale. */
 .lived-street svg {
   display: block;
-  width: 100%;
+  width: calc(92 / var(--scene-width) * 100%);
   margin-bottom: 10px;
   overflow: visible;
 }
@@ -460,20 +466,25 @@ ul {
   stroke: var(--mist);
 }
 
-.lived-street .lights {
+.lived-street .amber {
   fill: var(--lamp);
   stroke: none;
   opacity: 0;
   transition: opacity 600ms ease;
 }
 
-.lived-street .is-dark .lights {
+.lived-street .is-day .door,
+.lived-street .is-night .window {
   opacity: 1;
+}
+
+.lived-street .pavement.narrow {
+  display: none;
 }
 
 .lived-street .caption {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
   white-space: nowrap;
 }
@@ -498,7 +509,7 @@ ul {
   animation: lived-pave var(--leg) linear calc(var(--scene) * var(--leg)) backwards;
 }
 
-.lived-street.is-drawing .lights {
+.lived-street.is-drawing .amber {
   animation: lived-appear 500ms ease-out calc(var(--scene) * var(--leg) + 1100ms) backwards;
 }
 
@@ -524,10 +535,31 @@ ul {
   }
 }
 
-/* Two streets of three homes on a phone. */
+/* Two streets on a phone, of four homes and three. */
 @media (max-width: 619px) {
   .lived-street {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --row: 342;
+    flex-wrap: wrap;
+    row-gap: 32px;
+  }
+
+  .lived-street li {
+    --scene-width: var(--narrow);
+  }
+
+  .lived-street .pavement.wide {
+    display: none;
+  }
+
+  .lived-street .pavement.narrow {
+    display: inline;
+  }
+}
+
+/* Keeps the names apart on the smallest phones. */
+@media (max-width: 349px) {
+  .lived-street .caption {
+    font-size: 12px;
   }
 }
 
