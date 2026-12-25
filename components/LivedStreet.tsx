@@ -102,11 +102,11 @@ const scenes: Scene[] = [
         latitude: 42.98,
         longitude: -81.25,
         pavement: FLAT,
-        // Middlesex County Courthouse, built like a castle
+        // The tower of University College at Western University
         landmark:
-            "M60 112V50H62V53H65V50H67V53H70V50H71V112M79 112V50H80V53H83V50H85V53H88V50H90V112" +
-            "M71 62H72V65H74V62H76V65H78V62H79" +
-            "M64 72V63a1.5 1.5 0 0 1 3 0V72ZM83 72V63a1.5 1.5 0 0 1 3 0V72ZM73.5 84V74a1.5 1.5 0 0 1 3 0V84Z",
+            "M66 112V37H69V40H71V37H74V40H76V37H78M78 46V33H80V35H82V33H84V112M78 46H84M81 33V19M81 19H74V24H81" +
+            "M70 61V52a2 2 0 0 1 4 0V61ZM76 61V52a2 2 0 0 1 4 0V61ZM74 66h2v5h-2ZM74 76h2v5h-2Z" +
+            "M66 86H60V112M84 88H91V112M66 97H84M72 112V105a3 3 0 0 1 6 0V112",
         // School bus
         vehicle: (
             <>
