@@ -20,18 +20,18 @@ export const metadata: Metadata = {
     template: "%s | Arif Aulakh",
   },
   description:
-    "Arif Aulakh is a software engineer in San Francisco working at the intersection of insurance and AI.",
+    "Arif Aulakh is a software engineer at Clasp, based in New York.",
   keywords: [
     "Arif Aulakh",
-    "Comulate",
+    "Clasp",
     "Software Engineer",
-    "San Francisco",
+    "New York",
     "University of Toronto",
   ],
   openGraph: {
     title: "Arif Aulakh",
     description:
-      "Software engineer in San Francisco working at the intersection of insurance and AI.",
+      "Software engineer at Clasp, based in New York.",
     url: "https://aaulakh.com",
     type: "website",
   },

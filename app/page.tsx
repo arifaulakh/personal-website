@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LivedStreet from "../components/LivedStreet";
 
 export default function HomePage() {
   return (
@@ -7,11 +8,12 @@ export default function HomePage() {
         <h1>Hi, I’m Arif.</h1>
         <div className="intro-copy">
           <p>
-            I’m a software engineer based in San Francisco, originally from
-            Toronto.
+            I’m a software engineer at <a href="https://clasp.ai">Clasp</a>,
+            based in New York and originally from Toronto.
           </p>
           <p>
-            I’ve worked at <a href="https://eng.comulate.com/">Comulate</a>,{" "}
+            Before that, I worked at{" "}
+            <a href="https://eng.comulate.com/">Comulate</a>,{" "}
             <a href="https://checkhq.com">Check</a>, OpenStore, and Microsoft,
             across insurance and payroll infrastructure, LLM applications for
             e-commerce, and front-end and infrastructure projects.
@@ -31,6 +33,11 @@ export default function HomePage() {
             and <a href="https://www.acquired.fm/">Acquired</a>.
           </p>
         </div>
+      </section>
+
+      <section className="home-section" id="lived">
+        <h2>Where I’ve lived</h2>
+        <LivedStreet />
       </section>
 
       <section className="home-section" id="writing">
