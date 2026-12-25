@@ -98,7 +98,7 @@ const scenes: Scene[] = [
         back: [-40, 0],
     },
     {
-        city: "London, ON",
+        city: "London",
         latitude: 42.98,
         longitude: -81.25,
         pavement: FLAT,

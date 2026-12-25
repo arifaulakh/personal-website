@@ -8,11 +8,13 @@ export default function HomePage() {
         <h1>Hi, I’m Arif.</h1>
         <div className="intro-copy">
           <p>
-            I’m a software engineer based in San Francisco, originally from
-            Toronto.
+            I’m a software engineer at <a href="https://clasp.ai">Clasp</a>,
+            based in New York. I was born in Philadelphia and grew up in London,
+            Ontario and Toronto.
           </p>
           <p>
-            I’ve worked at <a href="https://eng.comulate.com/">Comulate</a>,{" "}
+            Before Clasp, I worked at{" "}
+            <a href="https://eng.comulate.com/">Comulate</a>,{" "}
             <a href="https://checkhq.com">Check</a>, OpenStore, and Microsoft,
             across insurance and payroll infrastructure, LLM applications for
             e-commerce, and front-end and infrastructure projects.
