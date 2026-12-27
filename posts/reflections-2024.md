@@ -37,35 +37,17 @@ A major theme of 2024 was strengthening relationships—maintaining old friendsh
 One of the biggest highlights of the year was traveling. Some standout moments:  
 
 - **Reuniting with college friends in the UK.** Staying connected post-graduation was something I worried about, but visiting friends after almost a year felt like picking up right where we left off.  
-- **Exploring Palermo with my parents.** Moving away has made time with my parents more special. Traveling with them to Italy was incredible, and I hope to make it a yearly tradition.  
-    <Image 
-        src="/palermo.png" 
-        alt="Palermo" 
-        width={400} 
-        height={0}
-        priority={true}
-        style={{ width: '100%', height: 'auto', maxWidth: '400px' }}
-    />
+- **Exploring Palermo with my parents.** Moving away has made time with my parents more special. Traveling with them to Italy was incredible, and I hope to make it a yearly tradition.
 
-- **Visiting Japan.** Japan is truly a special place—if you haven't been, I highly recommend it.  
-    <Image 
-        src="/kyoto.png" 
-        alt="Kyoto" 
-        width={400} 
-        height={0}
-        priority={true}
-        style={{ width: '100%', height: 'auto', maxWidth: '400px' }}
-    />
+  <Image src="/palermo.png" alt="Palermo" width="400" height="533" style="max-width: 400px" />
 
-- **Returning to India after five years.** I grew up visiting India every summer, so seeing my grandparents, aunts, uncles, and cousins again was amazing. It was also cool to witness how much the infrastructure has improved in Punjab over the past five years.  
+- **Visiting Japan.** Japan is truly a special place—if you haven't been, I highly recommend it.
 
-    <Image 
-        src="/abohar.png" 
-        alt="Abohar" 
-        width={400} 
-        height={0}
-        style={{ width: '100%', height: 'auto', maxWidth: '400px' }}
-    />
+  <Image src="/kyoto.png" alt="Kyoto" width="400" height="533" style="max-width: 400px" />
+
+- **Returning to India after five years.** I grew up visiting India every summer, so seeing my grandparents, aunts, uncles, and cousins again was amazing. It was also cool to witness how much the infrastructure has improved in Punjab over the past five years.
+
+  <Image src="/abohar.png" alt="Abohar" width="400" height="533" style="max-width: 400px" />
 
 ### Challenges
 
