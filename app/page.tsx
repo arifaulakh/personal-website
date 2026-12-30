@@ -62,9 +62,9 @@ export default function HomePage() {
           <div className="project-item">
             <a className="post-preview" href="https://x.com/arifaulakh/status/2138120534567354512">
               <span>
-                My bedroom in 3D <span className="external" aria-hidden="true">↗</span>
+                Room Planner <span className="external" aria-hidden="true">↗</span>
               </span>
-              <span className="meta">Built from an apartment tour, floor plan and IKEA receipts</span>
+              <span className="meta">My new bedroom in 3D, built from an apartment tour, floor plan and IKEA receipts</span>
             </a>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="project-preview" src="/projects/bedroom.webp" alt="" width={1264} height={632} loading="lazy" decoding="async" />
