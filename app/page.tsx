@@ -50,7 +50,7 @@ export default function HomePage() {
         <h2>Projects</h2>
         <div className="text-list">
           <div className="project-item">
-            <a className="post-preview" href="https://x.com/arifaulakh/status/2138120534567354512">
+            <a className="post-preview" href="https://bedroomplanner.aaulakh.com">
               <span>
                 Bedroom Planner <span className="external" aria-hidden="true">↗</span>
               </span>
