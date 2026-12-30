@@ -19,8 +19,8 @@ export default function HomePage() {
             Toronto.
           </p>
           <p>
-            Outside of work, I like running, reading about history, trying new
-            restaurants and watching the NFL.
+            Outside of work, I like running, reading about history and trying
+            new restaurants.
           </p>
         </div>
       </section>
