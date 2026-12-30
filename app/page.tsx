@@ -12,25 +12,15 @@ export default function HomePage() {
             based in New York and originally from Toronto.
           </p>
           <p>
-            Before that, I worked at{" "}
+            Before that I worked at{" "}
             <a href="https://eng.comulate.com/">Comulate</a>,{" "}
-            <a href="https://checkhq.com">Check</a>, OpenStore, and Microsoft,
-            across insurance and payroll infrastructure, LLM applications for
-            e-commerce, and front-end and infrastructure projects.
+            <a href="https://checkhq.com">Check</a>, OpenStore and Microsoft,
+            and studied math, computer science and history at the University of
+            Toronto.
           </p>
           <p>
-            I studied math, computer science, and history at the University of
-            Toronto. These days, I’m interested in AI-enabled services, vertical
-            software, and technology-enabled rollups.
-          </p>
-          <p>
-            Outside of work, I enjoy running, travelling, reading about history,
-            trying new restaurants, playing basketball, watching the NFL, and
-            spending time with friends. I enjoy listening to{" "}
-            <a href="https://podcasts.apple.com/ca/podcast/invest-like-the-best-with-patrick-oshaughnessy/id1154105909">
-              Invest Like the Best
-            </a>{" "}
-            and <a href="https://www.acquired.fm/">Acquired</a>.
+            Outside of work, I like running, reading about history and trying
+            new restaurants.
           </p>
         </div>
       </section>
