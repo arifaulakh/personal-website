@@ -60,10 +60,12 @@ export default function HomePage() {
         <h2>Projects</h2>
         <div className="text-list">
           <div className="project-item">
-            <Link className="post-preview" href="/projects/bedroom">
-              <span>My new bedroom in 3D</span>
-              <span className="meta">For trying furniture before I buy it</span>
-            </Link>
+            <a className="post-preview" href="https://x.com/arifaulakh/status/2138120534567354512">
+              <span>
+                My bedroom in 3D <span className="external" aria-hidden="true">↗</span>
+              </span>
+              <span className="meta">Opus 5.6 built it from a video, the floor plan, and my IKEA receipts</span>
+            </a>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="project-preview" src="/projects/bedroom.webp" alt="" width={1264} height={632} loading="lazy" decoding="async" />
           </div>

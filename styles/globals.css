@@ -415,27 +415,6 @@ ul {
   }
 }
 
-/* Project pages: the post layout, with a video between the title and the text. */
-.project-page header {
-  padding-bottom: 24px;
-}
-
-.project-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9; /* holds the space before anything loads */
-  margin-bottom: 28px;
-  border-radius: 4px;
-  box-shadow: 0 0 0 1px var(--hairline);
-}
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-}
-
 /* Where I've lived: one pavement line draws a home in each neighbourhood.
    Seven scenes fill the column exactly. Each is as wide as its drawing needs. */
 .lived-street {
