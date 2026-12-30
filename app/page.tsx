@@ -64,7 +64,7 @@ export default function HomePage() {
               <span>
                 My bedroom in 3D <span className="external" aria-hidden="true">↗</span>
               </span>
-              <span className="meta">Opus 5.6 built it from a video, the floor plan, and my IKEA receipts</span>
+              <span className="meta">Built from a video, a floor plan and some IKEA receipts</span>
             </a>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="project-preview" src="/projects/bedroom.webp" alt="" width={1264} height={632} loading="lazy" decoding="async" />
